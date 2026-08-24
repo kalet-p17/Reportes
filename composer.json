@@ -1,0 +1,16 @@
+{
+    "name": "sena/llamados-atencion",
+    "description": "Sistema de Registro de Llamados de Atención - SENA",
+    "require": {
+        "php": ">=7.4",
+        "dompdf/dompdf": "^2.0.8",
+        "phpmailer/phpmailer": "^6.9"
+    },
+    "config": {
+        "policy": {
+            "advisories": {
+                "block": false
+            }
+        }
+    }
+}

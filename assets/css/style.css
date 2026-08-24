@@ -1,0 +1,209 @@
+/* =====================================================
+   ESTILOS - Sistema de Llamados de Atención SENA
+   ===================================================== */
+
+:root {
+    --sena-green: #00843D;
+    --sena-green-dark: #006B31;
+    --sena-green-light: #E8F5E9;
+    --sena-blue: #333399;
+    --sena-gray: #666666;
+}
+
+/* Login */
+.bg-login {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+/* Botones */
+.btn-sena {
+    background-color: var(--sena-green);
+    border-color: var(--sena-green);
+    color: white;
+}
+.btn-sena:hover {
+    background-color: var(--sena-green-dark);
+    border-color: var(--sena-green-dark);
+    color: white;
+}
+.btn-outline-sena {
+    border-color: var(--sena-green);
+    color: var(--sena-green);
+}
+.btn-outline-sena:hover {
+    background-color: var(--sena-green);
+    color: white;
+}
+
+/* Sidebar */
+#sidebar {
+    min-width: 250px;
+    max-width: 250px;
+    min-height: 100vh;
+    transition: all 0.3s;
+}
+#sidebar.active {
+    margin-left: -250px;
+}
+#sidebar .nav-link {
+    padding: 10px 20px;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+#sidebar .nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+    border-left-color: white;
+}
+#sidebar .nav-link.active {
+    background-color: rgba(255,255,255,0.15);
+    border-left-color: #FFD700;
+    font-weight: 600;
+}
+.bg-sena {
+    background-color: var(--sena-green) !important;
+}
+
+/* Cards */
+.card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-radius: 10px;
+}
+.card-header {
+    background-color: white;
+    border-bottom: 2px solid var(--sena-green);
+}
+
+/* Badges de estado */
+.badge-en_curso { background-color: #ffc107; color: #333; }
+.badge-superado { background-color: #28a745; color: white; }
+.badge-no_superado { background-color: #dc3545; color: white; }
+.badge-pendiente { background-color: #17a2b8; color: white; }
+.badge-en_revision { background-color: #007bff; color: white; }
+.badge-resuelto { background-color: #6c757d; color: white; }
+
+/* Timeline */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #dee2e6;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 3px solid var(--sena-green);
+    background: white;
+}
+.timeline-item.llamado::before { border-color: #ffc107; }
+.timeline-item.plan::before { border-color: #007bff; }
+.timeline-item.plan.no_superado::before,
+.timeline-item.caso::before { border-color: #dc3545; }
+.timeline-item .timeline-date {
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+/* Alertas panel */
+.alerta-item {
+    padding: 12px 15px;
+    border-left: 4px solid;
+    margin-bottom: 8px;
+    border-radius: 0 4px 4px 0;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.alerta-item.alert-danger { border-left-color: #dc3545; }
+.alerta-item.alert-warning { border-left-color: #ffc107; }
+.alerta-item.alert-info { border-left-color: #17a2b8; }
+.alerta-item.alert-success { border-left-color: #28a745; }
+
+/* Formularios */
+.form-label { font-weight: 500; font-size: 14px; }
+.form-control:focus, .form-select:focus {
+    border-color: var(--sena-green);
+    box-shadow: 0 0 0 0.2rem rgba(0,132,61,0.15);
+}
+
+/* Tablas */
+.table thead th {
+    background-color: var(--sena-green);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.table tbody td {
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+/* Stats cards */
+.stat-card {
+    border-radius: 10px;
+    padding: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+.stat-card i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 40px;
+    opacity: 0.3;
+}
+.stat-card .stat-number {
+    font-size: 28px;
+    font-weight: 700;
+}
+.stat-card .stat-label {
+    font-size: 13px;
+    opacity: 0.9;
+}
+.stat-green { background: linear-gradient(135deg, #00843D, #00a854); }
+.stat-blue { background: linear-gradient(135deg, #333399, #5555bb); }
+.stat-orange { background: linear-gradient(135deg, #e67e22, #f39c12); }
+.stat-red { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    #sidebar {
+        margin-left: -250px;
+    }
+    #sidebar.active {
+        margin-left: 0;
+    }
+    .stat-card .stat-number { font-size: 22px; }
+}
+
+/* Print */
+@media print {
+    #sidebar, .navbar, .btn, .no-print { display: none !important; }
+    #page-content-wrapper { margin: 0 !important; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+}
